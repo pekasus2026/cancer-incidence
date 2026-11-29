@@ -1602,8 +1602,8 @@
     <!-- มุมมองที่ 2: ตาราง Incidence -->
     <div id="incidenceView" style="display: none;">
         <div class="table-header-banner">
-            <h2 id="incBannerTitle">ตาราง Cancer Incidence &amp; ASR (Segi’s World Standard)</h2>
-            <p id="incBannerDesc">คำนวณอัตราอุบัติการณ์โรคมะเร็งจำแนกตามกลุ่มอายุ (Age-Specific Incidence Rate), Crude Rate, Cumulative Risk (0-64, 0-74) และ ASR โดยใช้ประชากรมาตรฐานโลก Segi’s World Standard Population</p>
+            <h2 id="incBannerTitle">ตาราง Cancer Incidence &amp; ASR (Segi’s World Standard & WHO World Standard Population 2000-2025)</h2>
+            <p id="incBannerDesc">อัตราอุบัติการณ์โรคมะเร็งจำแนกตามกลุ่มอายุ (Age-Specific Incidence Rate), Crude Rate, Cumulative Risk (0-64, 0-74) และ ASR </p>
         </div>
 
         <div id="incResultPanel" class="panel" style="display: none;">
@@ -1729,7 +1729,7 @@
     <div id="diseaseDetailView" style="display: none;">
         <div class="table-header-banner">
             <h2>5. ข้อมูลรายโรค (Disease-Specific Analytics)</h2>
-            <p>กรองข้อมูลแบบเลือกได้หลายข้อตามรหัส ICD10 (I10), Site (ตามตาราง Incidence) และกลุ่มโรค (ICD10GROUPLABEL - ICD10GROUP) เพื่อวิเคราะห์จำนวนผู้ป่วย เพศ คุณภาพข้อมูล กลุ่มอายุ และระยะโรค</p>
+            <p>กรองข้อมูลแบบเลือกได้หลายข้อตามรหัส ICD10 (I10), Site (ตามตาราง Incidence) และกลุ่มโรค (CD10GROUP)</p>
         </div>
 
         <!-- ส่วนตัวกรองแบบเลือกได้หลายข้อ -->
@@ -2123,7 +2123,7 @@
     <div id="trendView" style="display: none;">
         <div class="table-header-banner">
             <h2>8. แนวโน้มอัตราอุบัติการณ์โรคมะเร็งมาตรฐานโลกแยกตามชนิดของโรค (Top Cancer ASR Trend Analysis)</h2>
-            <p>แสดงกราฟเส้นแนวโน้ม ASR รายปีแยกตามชนิดของโรคมะเร็ง (Site ตามตาราง Incidence และกลุ่มโรค ICD10GROUPLABEL - ICD10GROUP) แยกเพศชายและเพศหญิง พร้อมแถบเลื่อนเลือกจำนวนอันดับ Top 1–20</p>
+            <p>แสดงกราฟเส้นแนวโน้ม ASR รายปีแยกตามชนิดของโรคมะเร็ง (Site ตามตาราง Incidence และกลุ่มโรค ICD10GROUP) แยกเพศชายและเพศหญิง </p>
         </div>
 
         <div class="grid-2" style="margin-bottom: 14px;">
@@ -6706,7 +6706,7 @@ function renderTrendSummaryTable() {
     tbody.innerHTML = '';
 
     const trHead = document.createElement('tr');
-    ['อันดับ', 'ชนิดมะเร็ง / กลุ่มโรค', ...years.map(y => String(y)), 'รวม ASR'].forEach(h => {
+    ['อันดับ', 'ชนิดมะเร็ง / กลุ่มโรค', ...years.map(y => String(y)), 'ค่า ASR เฉลี่ย'].forEach(h => {
         const th = document.createElement('th');
         th.style.position = 'static';
         th.textContent = h;
@@ -6714,7 +6714,7 @@ function renderTrendSummaryTable() {
     });
     thead.appendChild(trHead);
 
-    generatedCSVRows = [['Rank', 'Cancer_Site_or_Group', ...years.map(y => `ASR_${y}`), 'Total_ASR']];
+    generatedCSVRows = [['Rank', 'Cancer_Site_or_Group', ...years.map(y => `ASR_${y}`), 'Average_ASR']];
     const startYear = parseInt(document.getElementById('startYear').value, 10);
     const endYear = parseInt(document.getElementById('endYear').value, 10);
     generatedCSVFilename = `Trend_${viewKey}_Top${topN}_${startYear}t${endYear}.csv`;
@@ -6723,7 +6723,7 @@ function renderTrendSummaryTable() {
     selectedItems.forEach((item, idx) => {
         const vals = dataObj.seriesByKey[item.key] || years.map(() => 0);
         const tr = document.createElement('tr');
-        const cells = [idx + 1, item.label, ...vals.map(v => Number(v).toFixed(1)), item.totalAsr.toFixed(1)];
+        const cells = [idx + 1, item.label, ...vals.map(v => Number(v).toFixed(1)), item.avgAsr.toFixed(1)];
         generatedCSVRows.push(cells);
 
         cells.forEach((c, cIdx) => {
