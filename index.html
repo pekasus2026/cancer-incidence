@@ -8206,24 +8206,52 @@ function renderSurvivalView() {
     document.getElementById('survCumOverallNote').innerHTML =
         `<strong>1-Yr, 3-Yr, 5-Yr:</strong> ${h1All} | ${h3All} | ${h5All}`;
 
-    document.getElementById('survCumSexTitle').textContent = isCumIncidence
+    const showMaleCurve = (sexFilterVal === 'all' || sexFilterVal === '1');
+    const showFemaleCurve = (sexFilterVal === 'all' || sexFilterVal === '2');
+
+    const cumSexTitleBase = isCumIncidence
         ? 'กราฟความเสี่ยงสะสมแยกตามเพศ (Cumulative Incidence ชาย vs หญิง)'
         : 'กราฟความเสี่ยงสะสมแยกตามเพศ (Cumulative Hazard ชาย vs หญิง)';
-    document.getElementById('survCumSexPBadge').textContent = `Log-rank ${formatSurvP(sexLogRank.p)}`;
+    document.getElementById('survCumSexTitle').textContent =
+        sexFilterVal === '1' ? `${cumSexTitleBase} — เฉพาะเพศชาย` :
+        sexFilterVal === '2' ? `${cumSexTitleBase} — เฉพาะเพศหญิง` : cumSexTitleBase;
+
+    const cumSexBadgeEl = document.getElementById('survCumSexPBadge');
+    if (sexFilterVal === 'all') {
+        cumSexBadgeEl.textContent = `Log-rank ${formatSurvP(sexLogRank.p)}`;
+    } else {
+        cumSexBadgeEl.textContent = sexFilterVal === '1' ? 'เฉพาะเพศชาย (SEX=1)' : 'เฉพาะเพศหญิง (SEX=2)';
+    }
+
+    const cumSexDatasets = [];
+    const cumSexActiveSeries = [];
+    if (showMaleCurve) {
+        cumSexDatasets.push(...buildCurveWithCI('เพศชาย (Male)', maleSeries, '#2563eb', 'rgba(37, 99, 235, 0.14)', false, true));
+        cumSexActiveSeries.push(maleSeries);
+    }
+    if (showFemaleCurve) {
+        cumSexDatasets.push(...buildCurveWithCI('เพศหญิง (Female)', femaleSeries, '#e11d48', 'rgba(225, 29, 72, 0.14)', false, true));
+        cumSexActiveSeries.push(femaleSeries);
+    }
+
     createCumulativeLineChart(
         'survCumSexCanvas',
-        [
-            ...buildCurveWithCI('เพศชาย (Male)', maleSeries, '#2563eb', 'rgba(37, 99, 235, 0.14)', false, true),
-            ...buildCurveWithCI('เพศหญิง (Female)', femaleSeries, '#e11d48', 'rgba(225, 29, 72, 0.14)', false, true)
-        ],
-        computeCumYMax([maleSeries, femaleSeries]),
+        cumSexDatasets,
+        computeCumYMax(cumSexActiveSeries.length > 0 ? cumSexActiveSeries : [allSeries]),
         cumYLabel,
         cumYSuffix
     );
-    const h5M = isCumIncidence ? `${(100 - info5YrM.surv).toFixed(1)}%` : info5YrM.cumHaz.toFixed(3);
-    const h5F = isCumIncidence ? `${(100 - info5YrF.surv).toFixed(1)}%` : info5YrF.cumHaz.toFixed(3);
+    const h5M = (showMaleCurve && info5YrM.surv !== null)
+        ? (isCumIncidence ? `${(100 - info5YrM.surv).toFixed(1)}%` : info5YrM.cumHaz.toFixed(3))
+        : '-';
+    const h5F = (showFemaleCurve && info5YrF.surv !== null)
+        ? (isCumIncidence ? `${(100 - info5YrF.surv).toFixed(1)}%` : info5YrF.cumHaz.toFixed(3))
+        : '-';
+    const cumSexNoteParts = [];
+    if (showMaleCurve) cumSexNoteParts.push(`ชาย ${h5M}`);
+    if (showFemaleCurve) cumSexNoteParts.push(`หญิง ${h5F}`);
     document.getElementById('survCumSexNote').innerHTML =
-        `<strong>5-Yr สะสม:</strong> ชาย ${h5M} | หญิง ${h5F}`;
+        `<strong>5-Yr สะสม:</strong> ${cumSexNoteParts.join(' | ') || '-'}`;
 
     document.getElementById('survCumExtTitle').textContent = isCumIncidence
         ? 'กราฟความเสี่ยงสะสมแยกตาม Summary Stage (Cumulative Incidence)'
@@ -8269,8 +8297,7 @@ function renderSurvivalView() {
     );
     document.getElementById('survCumStagNote').innerHTML = `<strong>5-Yr สะสม:</strong> ${cumStagNotes.join(' | ')}`;
 
-    ['Localized', 'Regional', 'Metastasis', 'Unknown'].forEach(key => {
-        const subRecs = survRecords.filter(r => r.extKey === key);
+    function renderBySexSubgroupCard(subRecs, canvasId, badgeId, noteId, isCompactSingleLine) {
         const subM = subRecs.filter(r => r.sex === 1);
         const subF = subRecs.filter(r => r.sex === 2);
 
@@ -8278,65 +8305,55 @@ function renderSurvivalView() {
         const kmF = computeKaplanMeier(subF);
         const lr = computeLogRankTest([subM, subF]);
 
-        const badgeEl = document.getElementById(`survPBadge_${key}`);
-        if (badgeEl) badgeEl.textContent = formatSurvP(lr.p);
+        const badgeEl = document.getElementById(badgeId);
+        if (badgeEl) {
+            if (sexFilterVal === 'all') {
+                badgeEl.textContent = formatSurvP(lr.p);
+            } else {
+                badgeEl.textContent = sexFilterVal === '1' ? 'เฉพาะเพศชาย' : 'เฉพาะเพศหญิง';
+            }
+        }
 
-        createKMLineChart(
-            `survStageSex_${key}`,
-            [
-                ...buildCurveWithCI('ชาย', enrichCumulative(sampleSurvSeries(kmM, gridMonths)), '#2563eb', 'rgba(37, 99, 235, 0.14)', true),
-                ...buildCurveWithCI('หญิง', enrichCumulative(sampleSurvSeries(kmF, gridMonths)), '#e11d48', 'rgba(225, 29, 72, 0.14)', true)
-            ],
-            [
-                { label: 'ช', months: kmM.median, color: '#2563eb' },
-                { label: 'ญ', months: kmF.median, color: '#e11d48' }
-            ],
-            true
-        );
+        const datasets = [];
+        const markers = [];
+        if (showMaleCurve) {
+            datasets.push(...buildCurveWithCI('ชาย', enrichCumulative(sampleSurvSeries(kmM, gridMonths)), '#2563eb', 'rgba(37, 99, 235, 0.14)', true));
+            markers.push({ label: 'ช', months: kmM.median, color: '#2563eb' });
+        }
+        if (showFemaleCurve) {
+            datasets.push(...buildCurveWithCI('หญิง', enrichCumulative(sampleSurvSeries(kmF, gridMonths)), '#e11d48', 'rgba(225, 29, 72, 0.14)', true));
+            markers.push({ label: 'ญ', months: kmF.median, color: '#e11d48' });
+        }
 
-        const noteEl = document.getElementById(`survNote_${key}`);
+        createKMLineChart(canvasId, datasets, markers, true);
+
+        const noteEl = document.getElementById(noteId);
         if (noteEl) {
             const s5M = getSurvAtMonth(kmM, 60);
             const s5F = getSurvAtMonth(kmF, 60);
-            noteEl.innerHTML =
-                `<strong>ชาย (n=${subM.length}):</strong> Med ${formatMedianWithCI(kmM)} | 5-Yr ${s5M !== null ? s5M.toFixed(1) + '%' : '-'}<br>` +
-                `<strong>หญิง (n=${subF.length}):</strong> Med ${formatMedianWithCI(kmF)} | 5-Yr ${s5F !== null ? s5F.toFixed(1) + '%' : '-'}`;
+            const lines = [];
+            if (showMaleCurve) {
+                lines.push(`<strong>ชาย (n=${subM.length}):</strong> Med ${formatMedianWithCI(kmM)} | 5-Yr ${s5M !== null ? s5M.toFixed(1) + '%' : '-'}`);
+            }
+            if (showFemaleCurve) {
+                lines.push(`<strong>หญิง (n=${subF.length}):</strong> Med ${formatMedianWithCI(kmF)} | 5-Yr ${s5F !== null ? s5F.toFixed(1) + '%' : '-'}`);
+            }
+            if (isCompactSingleLine) {
+                noteEl.innerHTML = lines.map(l => `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${l}</div>`).join('');
+            } else {
+                noteEl.innerHTML = lines.join('<br>');
+            }
         }
+    }
+
+    ['Localized', 'Regional', 'Metastasis', 'Unknown'].forEach(key => {
+        const subRecs = survRecords.filter(r => r.extKey === key);
+        renderBySexSubgroupCard(subRecs, `survStageSex_${key}`, `survPBadge_${key}`, `survNote_${key}`, false);
     });
 
     ['Stage1', 'Stage2', 'Stage3', 'Stage4', 'StageUnknown'].forEach(key => {
         const subRecs = survRecords.filter(r => r.stagKey === key);
-        const subM = subRecs.filter(r => r.sex === 1);
-        const subF = subRecs.filter(r => r.sex === 2);
-
-        const kmM = computeKaplanMeier(subM);
-        const kmF = computeKaplanMeier(subF);
-        const lr = computeLogRankTest([subM, subF]);
-
-        const badgeEl = document.getElementById(`survPBadge_${key}`);
-        if (badgeEl) badgeEl.textContent = formatSurvP(lr.p);
-
-        createKMLineChart(
-            `survStagSex_${key}`,
-            [
-                ...buildCurveWithCI('ชาย', enrichCumulative(sampleSurvSeries(kmM, gridMonths)), '#2563eb', 'rgba(37, 99, 235, 0.14)', true),
-                ...buildCurveWithCI('หญิง', enrichCumulative(sampleSurvSeries(kmF, gridMonths)), '#e11d48', 'rgba(225, 29, 72, 0.14)', true)
-            ],
-            [
-                { label: 'ช', months: kmM.median, color: '#2563eb' },
-                { label: 'ญ', months: kmF.median, color: '#e11d48' }
-            ],
-            true
-        );
-
-        const noteEl = document.getElementById(`survNote_${key}`);
-        if (noteEl) {
-            const s5M = getSurvAtMonth(kmM, 60);
-            const s5F = getSurvAtMonth(kmF, 60);
-            noteEl.innerHTML =
-                `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>ชาย (n=${subM.length}):</strong> Med ${formatMedianWithCI(kmM)} | 5-Yr ${s5M !== null ? s5M.toFixed(1) + '%' : '-'}</div>` +
-                `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>หญิง (n=${subF.length}):</strong> Med ${formatMedianWithCI(kmF)} | 5-Yr ${s5F !== null ? s5F.toFixed(1) + '%' : '-'}</div>`;
-        }
+        renderBySexSubgroupCard(subRecs, `survStagSex_${key}`, `survPBadge_${key}`, `survNote_${key}`, true);
     });
 
     renderSurvivalCoxOnly();
