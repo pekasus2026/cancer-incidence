@@ -457,7 +457,7 @@
         }
 
         .chart-box.trend-box {
-            height: 390px;
+            height: 440px;
         }
 
         .top-score-bar {
@@ -795,43 +795,111 @@
         }
 
         /* ==================== เมนูที่ 9: Overall survival ==================== */
+        #survivalView {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-size: 0.92rem;
+        }
+
+        #survivalView .table-header-banner.survival-banner {
+            padding: 13px 16px;
+            margin-bottom: 12px;
+        }
+
+        #survivalView .table-header-banner.survival-banner h2 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        #survivalView .table-header-banner.survival-banner p {
+            font-size: 0.76rem;
+            line-height: 1.4;
+        }
+
+        #survivalView .panel {
+            padding: 11px 13px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+        }
+
+        #survivalView .multi-grid {
+            gap: 10px;
+        }
+
+        #survivalView .multi-box {
+            padding: 9px 10px;
+            border-radius: 8px;
+        }
+
+        #survivalView .multi-box-title {
+            font-size: 0.75rem;
+        }
+
+        #survivalView .multi-search {
+            padding: 5px 8px;
+            font-size: 0.72rem;
+            margin-bottom: 6px;
+        }
+
+        #survivalView .multi-list {
+            max-height: 130px;
+            padding: 4px 6px;
+        }
+
+        #survivalView .multi-item {
+            font-size: 0.71rem;
+            padding: 3px 5px;
+        }
+
+        #survivalView .selected-summary {
+            font-size: 0.68rem;
+            margin-top: 5px;
+        }
+
+        #survivalView .summary-bar {
+            padding: 7px 10px;
+            gap: 10px;
+            font-size: 0.71rem;
+            margin-bottom: 10px;
+        }
+
         .surv-toolbar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 8px;
             background: #f8fafc;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 14px;
-            margin-bottom: 16px;
+            border-radius: 9px;
+            padding: 8px 11px;
+            margin-bottom: 12px;
         }
 
         .surv-toolbar-group {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
+            gap: 7px;
         }
 
         .surv-ci-label {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
             background: #ffffff;
             border: 1px solid var(--border-strong);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 0.73rem;
             font-weight: 600;
             cursor: pointer;
             color: #1e293b;
         }
 
         .surv-ci-label input {
-            width: 15px;
-            height: 15px;
+            width: 13px;
+            height: 13px;
             accent-color: var(--surv-primary);
             cursor: pointer;
         }
@@ -839,26 +907,26 @@
         .surv-control-box {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
+            gap: 5px;
             background: #ffffff;
             border: 1px solid var(--border-strong);
-            padding: 5px 10px;
-            border-radius: 8px;
+            padding: 4px 8px;
+            border-radius: 7px;
         }
 
         .surv-control-box label {
-            font-size: 0.78rem;
+            font-size: 0.71rem;
             font-weight: 600;
             color: #334155;
             margin: 0;
         }
 
         .surv-control-box select {
-            padding: 4px 8px;
+            padding: 3px 6px;
             border: 1px solid var(--border-strong);
-            border-radius: 6px;
+            border-radius: 5px;
             background: #f8fafc;
-            font-size: 0.78rem;
+            font-size: 0.71rem;
             font-weight: 600;
             color: #0f172a;
             cursor: pointer;
@@ -866,18 +934,19 @@
 
         .surv-kpi-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
-            gap: 14px;
-            margin-bottom: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
         }
 
         .surv-kpi-card {
             background: var(--card);
-            border-radius: 12px;
-            padding: 14px 16px;
+            border-radius: 10px;
+            padding: 10px 11px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
-            border-top: 4px solid var(--surv-accent, var(--surv-primary));
+            border-top: 3px solid var(--surv-accent, var(--surv-primary));
+            min-width: 0;
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
@@ -887,46 +956,50 @@
         }
 
         .surv-kpi-label {
-            font-size: 0.8rem;
+            font-size: 0.7rem;
             color: #64748b;
             font-weight: 600;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
+            line-height: 1.25;
         }
 
         .surv-kpi-value {
-            font-size: 1.44rem;
+            font-size: 1.12rem;
             font-weight: 700;
             color: #0f172a;
-            line-height: 1.25;
+            line-height: 1.2;
             font-family: 'Prompt', 'Sarabun', sans-serif;
+            word-break: break-word;
         }
 
         .surv-kpi-ci {
-            font-size: 0.76rem;
+            font-size: 0.67rem;
             font-weight: 600;
             color: #0f766e;
             margin-top: 2px;
+            line-height: 1.25;
         }
 
         .surv-kpi-sub {
-            font-size: 0.75rem;
+            font-size: 0.67rem;
             color: #64748b;
-            margin-top: 4px;
+            margin-top: 3px;
+            line-height: 1.25;
         }
 
         .surv-kpi-tags {
             display: flex;
-            gap: 6px;
+            gap: 4px;
             flex-wrap: wrap;
-            margin-top: 8px;
-            font-size: 0.72rem;
+            margin-top: 6px;
+            font-size: 0.65rem;
             font-weight: 600;
         }
 
         .surv-tag-m {
             background: #eff6ff;
             color: var(--surv-male);
-            padding: 2px 8px;
+            padding: 1px 6px;
             border-radius: 999px;
             border: 1px solid #bfdbfe;
         }
@@ -934,15 +1007,27 @@
         .surv-tag-f {
             background: #fff1f2;
             color: var(--surv-female);
-            padding: 2px 8px;
+            padding: 1px 6px;
             border-radius: 999px;
             border: 1px solid #fecdd3;
+        }
+
+        #survivalView .section-title.surv-section-title {
+            font-size: 0.88rem;
+            margin: 16px 0 9px;
+            padding: 2px 0 2px 9px;
+            border-left-width: 3px;
+        }
+
+        #survivalView .surv-section-row {
+            margin: 16px 0 9px;
+            gap: 8px;
         }
 
         .surv-charts-2col {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
+            gap: 11px;
         }
 
         @media (max-width: 720px) {
@@ -954,7 +1039,7 @@
         .surv-charts-4col {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 14px;
+            gap: 10px;
         }
 
         @media (max-width: 1240px) {
@@ -972,7 +1057,7 @@
         .surv-charts-5col {
             display: grid;
             grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 12px;
+            gap: 9px;
         }
 
         @media (max-width: 1440px) {
@@ -995,8 +1080,8 @@
 
         .surv-chart-card {
             background: var(--card);
-            border-radius: 12px;
-            padding: 15px 16px;
+            border-radius: 10px;
+            padding: 11px 12px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
             min-width: 0;
@@ -1015,59 +1100,67 @@
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 8px;
-            margin-bottom: 10px;
+            gap: 6px;
+            margin-bottom: 7px;
             flex-wrap: wrap;
         }
 
         .surv-chart-head h3 {
-            font-size: 0.92rem;
+            font-size: 0.8rem;
             font-weight: 600;
             color: #0f172a;
-            line-height: 1.32;
+            line-height: 1.3;
             margin: 0;
             font-family: 'Prompt', 'Sarabun', sans-serif;
         }
 
         .surv-chart-head p {
-            font-size: 0.74rem;
+            font-size: 0.67rem;
             color: #64748b;
-            margin: 3px 0 0 0;
+            margin: 2px 0 0 0;
+            line-height: 1.3;
         }
 
         .surv-p-badge {
             background: #fef3c7;
             color: #92400e;
             border: 1px solid #fcd34d;
-            padding: 2px 9px;
+            padding: 1px 7px;
             border-radius: 999px;
             font-family: 'Prompt', 'Sarabun', sans-serif;
-            font-size: 0.72rem;
+            font-size: 0.65rem;
             font-weight: 700;
             white-space: nowrap;
         }
 
         .surv-canvas-3col {
             position: relative;
-            height: 270px;
+            height: 220px;
             width: 100%;
         }
 
         .surv-canvas-4col, .surv-canvas-5col {
             position: relative;
-            height: 235px;
+            height: 195px;
             width: 100%;
         }
 
         .surv-note {
-            margin-top: 10px;
-            padding: 8px 10px;
+            margin-top: 8px;
+            padding: 6px 8px;
             background: #f8fafc;
-            border-left: 3.5px solid var(--surv-median);
-            border-radius: 7px;
-            font-size: 0.75rem;
+            border-left: 3px solid var(--surv-median);
+            border-radius: 6px;
+            font-size: 0.68rem;
             color: #334155;
-            line-height: 1.45;
+            line-height: 1.38;
+        }
+
+        .surv-charts-5col .surv-note {
+            font-size: 0.61rem;
+            line-height: 1.32;
+            padding: 5px 6px;
+            word-break: break-word;
         }
 
         .surv-note.cum-note {
@@ -1076,17 +1169,17 @@
 
         .surv-dot {
             display: inline-block;
-            width: 9px;
-            height: 9px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
-            margin-right: 6px;
+            margin-right: 5px;
         }
 
         .surv-forest-grid {
             display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 16px;
-            margin-top: 10px;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 11px;
+            margin-top: 8px;
             align-items: stretch;
         }
 
@@ -1098,38 +1191,39 @@
 
         .surv-table-card {
             background: var(--card);
-            border-radius: 12px;
-            padding: 14px 15px;
+            border-radius: 10px;
+            padding: 11px 12px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow-sm);
-            overflow-x: visible;
+            overflow-x: auto;
             min-width: 0;
         }
 
         .surv-table-card h3 {
-            font-size: 0.94rem;
-            margin: 0 0 3px 0;
+            font-size: 0.82rem;
+            margin: 0 0 2px 0;
             font-family: 'Prompt', 'Sarabun', sans-serif;
         }
 
         .surv-table-sub {
-            font-size: 0.74rem;
+            font-size: 0.67rem;
             color: #64748b;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            line-height: 1.3;
         }
 
         .surv-table-card table {
             width: 100%;
             border-collapse: collapse;
             text-align: center;
-            font-size: 0.69rem;
-            line-height: 1.28;
+            font-size: 0.64rem;
+            line-height: 1.24;
             white-space: normal;
             table-layout: auto;
         }
 
         .surv-table-card th, .surv-table-card td {
-            padding: 5px 5px;
+            padding: 4px 4px;
             border: 1px solid #e2e8f0;
             text-align: center;
             word-break: break-word;
@@ -1141,8 +1235,8 @@
             color: #0f172a;
             font-family: 'Prompt', 'Sarabun', sans-serif;
             font-weight: 600;
-            font-size: 0.66rem;
-            padding: 6px 5px;
+            font-size: 0.61rem;
+            padding: 5px 4px;
         }
 
         .surv-table-card td:first-child, .surv-table-card th:first-child {
@@ -1162,7 +1256,7 @@
 
         .surv-ci-sub {
             display: block;
-            font-size: 0.59rem;
+            font-size: 0.55rem;
             color: #64748b;
             font-weight: 400;
             line-height: 1.15;
@@ -1171,8 +1265,8 @@
         .surv-tables-split {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            margin-top: 16px;
+            gap: 11px;
+            margin-top: 12px;
             align-items: start;
         }
 
@@ -1186,9 +1280,9 @@
             display: inline-block;
             background: #fee2e2;
             color: #b91c1c;
-            padding: 2px 7px;
+            padding: 1.5px 6px;
             border-radius: 999px;
-            font-size: 0.63rem;
+            font-size: 0.58rem;
             font-weight: 700;
             line-height: 1.2;
         }
@@ -1197,9 +1291,9 @@
             display: inline-block;
             background: #dcfce7;
             color: #15803d;
-            padding: 2px 7px;
+            padding: 1.5px 6px;
             border-radius: 999px;
-            font-size: 0.63rem;
+            font-size: 0.58rem;
             font-weight: 700;
             line-height: 1.2;
         }
@@ -1208,9 +1302,9 @@
             display: inline-block;
             background: #f1f5f9;
             color: #475569;
-            padding: 2px 7px;
+            padding: 1.5px 6px;
             border-radius: 999px;
-            font-size: 0.63rem;
+            font-size: 0.58rem;
             font-weight: 600;
             line-height: 1.2;
         }
@@ -1219,9 +1313,9 @@
             display: inline-block;
             background: #fef3c7;
             color: #92400e;
-            padding: 2px 7px;
+            padding: 1.5px 6px;
             border-radius: 999px;
-            font-size: 0.63rem;
+            font-size: 0.58rem;
             font-weight: 600;
             line-height: 1.2;
         }
@@ -1229,12 +1323,13 @@
         .surv-empty-box {
             background: var(--card);
             border: 1px dashed var(--border-strong);
-            border-radius: 12px;
-            padding: 40px 24px;
+            border-radius: 10px;
+            padding: 28px 18px;
             text-align: center;
             color: #475569;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             box-shadow: var(--shadow-sm);
+            font-size: 0.82rem;
         }
 
         @media (max-width: 768px) {
@@ -6266,6 +6361,19 @@ function renderMenu7Morphology() {
     const pctValues = chartRows.map(r => Number(r.pct.toFixed(2)));
     const countValues = chartRows.map(r => r.number);
 
+    const MORPH_PALETTE = [
+        '#2563eb', '#ec4899', '#10b981', '#f59e0b', '#8b5cf6',
+        '#06b6d4', '#ef4444', '#6366f1', '#14b8a6', '#f97316',
+        '#84cc16', '#d946ef', '#0ea5e9', '#e11d48', '#a855f7',
+        '#22c55e', '#eab308', '#3b82f6', '#f43f5e', '#64748b'
+    ];
+    const barColors = chartRows.map((r, idx) => {
+        if (r.isUnknown) return '#94a3b8';
+        if (idx < MORPH_PALETTE.length) return MORPH_PALETTE[idx];
+        const hue = Math.round((idx * 137.508) % 360);
+        return `hsl(${hue}, 70%, 48%)`;
+    });
+
     setChart('menu7MorphPctChart', {
         type: 'bar',
         data: {
@@ -6273,7 +6381,7 @@ function renderMenu7Morphology() {
             datasets: [{
                 label: 'ร้อยละ (%)',
                 data: pctValues,
-                backgroundColor: '#2563eb',
+                backgroundColor: barColors,
                 borderRadius: 4
             }]
         },
@@ -6313,7 +6421,7 @@ function renderMenu7Morphology() {
             datasets: [{
                 label: 'Number (ราย)',
                 data: countValues,
-                backgroundColor: '#059669',
+                backgroundColor: barColors,
                 borderRadius: 4
             }]
         },
@@ -6444,7 +6552,7 @@ function buildSingleTrendChart(canvasId, years, dataObj, topN) {
     const datasets = selectedItems.map((item, idx) => {
         const color = TREND_PALETTE[idx % TREND_PALETTE.length];
         return {
-            label: `#${idx + 1} ${item.label} (รวม ASR: ${item.totalAsr.toFixed(1)})`,
+            label: `#${idx + 1} ${item.label} (เฉลี่ย ASR: ${item.avgAsr.toFixed(1)})`,
             data: dataObj.seriesByKey[item.key] || years.map(() => 0),
             borderColor: color,
             backgroundColor: color,
@@ -6481,8 +6589,12 @@ function buildSingleTrendChart(canvasId, years, dataObj, topN) {
                 trendPointLabels: { enabled: true },
                 survMedianPlotPlugin: { disableMedian: true },
                 legend: {
-                    position: 'top',
-                    labels: { boxWidth: 12, font: { size: 10.5 } }
+                    position: 'bottom', // <-- แก้จาก 'top' เป็น 'bottom'
+                    labels: {
+                        boxWidth: 12,
+                        padding: 12,
+                        font: { size: 10.5 }
+                    }
                 }
             }
         }
@@ -6530,7 +6642,7 @@ function renderAllTrendCharts() {
             return { key: cand.key, label: cand.label, totalAsr, avgAsr };
         });
 
-        rankedItems.sort((a, b) => b.totalAsr - a.totalAsr || b.avgAsr - a.avgAsr);
+        rankedItems.sort((a, b) => b.avgAsr - a.avgAsr || b.totalAsr - a.totalAsr);
         return { items: rankedItems, seriesByKey };
     }
 
@@ -8222,8 +8334,8 @@ function renderSurvivalView() {
             const s5M = getSurvAtMonth(kmM, 60);
             const s5F = getSurvAtMonth(kmF, 60);
             noteEl.innerHTML =
-                `<strong>ชาย (n=${subM.length}):</strong> Med ${formatMedianWithCI(kmM)} | 5-Yr ${s5M !== null ? s5M.toFixed(1) + '%' : '-'}<br>` +
-                `<strong>หญิง (n=${subF.length}):</strong> Med ${formatMedianWithCI(kmF)} | 5-Yr ${s5F !== null ? s5F.toFixed(1) + '%' : '-'}`;
+                `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>ชาย (n=${subM.length}):</strong> Med ${formatMedianWithCI(kmM)} | 5-Yr ${s5M !== null ? s5M.toFixed(1) + '%' : '-'}</div>` +
+                `<div style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><strong>หญิง (n=${subF.length}):</strong> Med ${formatMedianWithCI(kmF)} | 5-Yr ${s5F !== null ? s5F.toFixed(1) + '%' : '-'}</div>`;
         }
     });
 
